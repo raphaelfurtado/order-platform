@@ -22,7 +22,7 @@ Spec: [003-publicar-order-created](../.specs/003-publicar-order-created.md)
 
 ## Resultado dos critérios
 
-Verificação em 2026-12-30: `./mvnw verify` com 95 testes, sem falhas (54 sem Docker e 41 com PostgreSQL real, 9 deles também com Kafka real).
+Verificação em 2026-12-30: `./mvnw verify` com 99 testes, sem falhas (58 sem Docker e 41 com PostgreSQL real, 9 deles também com Kafka real).
 
 | ID | Verificação |
 | --- | --- |
@@ -52,5 +52,7 @@ Os testes rápidos e os de `OutboxIT` foram vistos falhando antes da implementa�
 | --- | --- | --- |
 | Um evento não lido em 7 dias sumia do Kafka e do Outbox | Retenção de 30 dias no tópico (CA-27) | `OutboxPublisherIT` |
 | Com o banco fora do ar, o aviso do publicador dava lugar a um erro genérico | O aviso sai com `pending=unknown` | `OutboxSchedulerTest` |
+| O aviso não dizia qual evento travou a fila | O aviso traz a mensagem do erro, com o `eventId`, e a causa | `OutboxSchedulerTest` |
+| Faltava testar a falha no meio de um lote e o lote cheio | Testes novos; o código já estava correto | `OutboxPublisherTest` |
 
 Também foi verificado, com o serviço real, que a publicação volta sozinha depois de uma queda do banco.

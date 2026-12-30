@@ -4,6 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import org.apache.kafka.common.KafkaException;
+import org.apache.kafka.common.errors.RecordTooLargeException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.test.system.CapturedOutput;
@@ -25,5 +27,15 @@ class OutboxSchedulerTest {
         scheduler.publish();
 
         assertThat(output).contains("WARN", "pending=unknown", "nextAttemptIn=1s", "database is down");
+    }
+
+    @Test
+    void shouldSayWhichEventFailedAndWhy(CapturedOutput output) {
+        when(publisher.publishPending()).thenThrow(
+                new KafkaException("Could not send event 42", new RecordTooLargeException("too large")));
+
+        scheduler.publish();
+
+        assertThat(output).contains("Could not send event 42", "RecordTooLargeException: too large");
     }
 }

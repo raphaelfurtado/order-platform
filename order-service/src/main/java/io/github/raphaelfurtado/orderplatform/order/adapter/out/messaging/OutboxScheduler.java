@@ -50,8 +50,8 @@ class OutboxScheduler implements SchedulingConfigurer {
             backoff.succeeded();
         } catch (RuntimeException e) {
             backoff.failed();
-            log.warn("Could not publish events, pending={}, nextAttemptIn={}s, cause={}",
-                    pendingCount(), backoff.delay().toSeconds(),
+            log.warn("Could not publish events, pending={}, nextAttemptIn={}s, error={}, cause={}",
+                    pendingCount(), backoff.delay().toSeconds(), e.getMessage(),
                     NestedExceptionUtils.getMostSpecificCause(e).toString());
         }
     }

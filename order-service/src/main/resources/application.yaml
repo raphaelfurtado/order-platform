@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: order-service
+  config:
+    # Lets the service read the same .env as Docker Compose when it runs outside a container.
+    import: "optional:file:./.env[.properties],optional:file:../.env[.properties]"
+  datasource:
+    url: ${ORDER_DB_URL:jdbc:postgresql://localhost:${POSTGRES_PORT:5433}/orders}
+    username: ${ORDER_DB_USER:orders}
+    password: ${ORDER_DB_PASSWORD}
+
+server:
+  port: ${ORDER_SERVICE_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

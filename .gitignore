@@ -1,0 +1,18 @@
+# Segredos locais
+.env
+
+# Build
+target/
+
+# Configuração local do Claude Code
+.claude/settings.local.json
+
+# IDEs e sistema operacional
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db

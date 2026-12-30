@@ -1,0 +1,6 @@
+*
+!.mvn
+!mvnw
+!pom.xml
+!order-service/pom.xml
+!order-service/src/main

@@ -13,8 +13,6 @@ The project is under development.
 | `payment-service` | Simulated payment processing | Planned |
 | `notification-service` | Customer notifications | Planned |
 
-Kafka will be added together with `inventory-service`.
-
 ## Tech stack
 
 Java 25, Spring Boot 4.2, PostgreSQL 18, Apache Kafka 4, Flyway, OpenAPI, Docker Compose, JUnit, Testcontainers, ArchUnit and GitHub Actions.

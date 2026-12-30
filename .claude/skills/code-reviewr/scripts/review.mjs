@@ -224,7 +224,9 @@ export function buildPayload(review, headSha) {
 // --- GitHub e Git ---------------------------------------------------------
 
 function run(command, args, options = {}) {
-  return execFileSync(command, args, {
+  // No Windows, os caminhos dentro do checkout podem passar de 260 caracteres.
+  const fullArgs = command === "git" ? ["-c", "core.longpaths=true", ...args] : args;
+  return execFileSync(command, fullArgs, {
     encoding: "utf8",
     maxBuffer: 256 * 1024 * 1024,
     stdio: ["pipe", "pipe", "pipe"],

@@ -20,7 +20,7 @@
 
 ## CI
 
-A cada push:
+A cada atualização de um pull request e a cada push na `main`:
 
 1. compilar e executar `./mvnw verify`;
 2. construir as imagens;

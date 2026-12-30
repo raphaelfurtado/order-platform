@@ -23,7 +23,7 @@ Spec: [002-criar-e-consultar-pedidos](../.specs/002-criar-e-consultar-pedidos.md
 
 ## Resultado dos critérios
 
-Verificação em 2026-12-30: `./mvnw verify` com 76 testes, sem falhas (49 sem Docker e 27 com PostgreSQL real).
+Verificação em 2026-12-30: `./mvnw verify` com 77 testes, sem falhas (50 sem Docker e 27 com PostgreSQL real).
 
 | ID | Verificação |
 | --- | --- |
@@ -50,5 +50,6 @@ Os testes rápidos foram vistos falhando antes da implementação. Os de integra
 | "Order created" era registrado antes do commit | Log depois da transação, com `TransactionOperations` | `CreateOrderServiceTest` |
 | Fora do Docker, o serviço aceitava conexões de outras máquinas da rede (encontrado na revisão de segurança) | `server.address: 127.0.0.1`; a imagem Docker define `SERVER_ADDRESS=0.0.0.0` | `ActuatorEndpointsIT`; também conferido pelo IP da rede |
 | Quantidade grande demais para um inteiro era informada como JSON inválido, sem o campo | `ApiExceptionHandler` trata `InputCoercionException` | `OrderControllerTest` (CA-06) |
+| A resposta 500 não tinha teste (encontrado na revisão do PR) | Teste novo, sem mudança no código | `OrderControllerTest` |
 
 Em uma cópia com os problemas de volta, os testes correspondentes falharam.

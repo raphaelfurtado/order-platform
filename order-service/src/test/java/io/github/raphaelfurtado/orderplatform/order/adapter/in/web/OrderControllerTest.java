@@ -163,6 +163,18 @@ class OrderControllerTest {
         verifyNoInteractions(createOrder);
     }
 
+    @Test
+    @DisplayName("An unexpected error doesn't expose internal details")
+    void shouldHideDetailsOfUnexpectedErrors() {
+        when(getOrder.findById(any())).thenThrow(new IllegalStateException("SELECT secret FROM orders"));
+
+        MvcTestResult result = mvc.get().uri(ORDERS + "/" + UUID.randomUUID()).exchange();
+
+        assertProblem(result, 500);
+        assertThat(result).bodyText().contains("Unexpected error")
+                .doesNotContain("SELECT", "secret", "IllegalState", "trace");
+    }
+
     private MvcTestResult post(String json) {
         return mvc.post().uri(ORDERS).contentType(MediaType.APPLICATION_JSON).content(json).exchange();
     }

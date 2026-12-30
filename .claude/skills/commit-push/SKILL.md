@@ -27,6 +27,7 @@ Use o contexto como pista para escopo e resumo se fizer sentido, mas baseie a me
 1. **Inspecione o repositório**
    - Rode `git status --short --branch`, `git diff --stat`, `git diff`, `git diff --cached`, `git log -5 --oneline`, `git remote -v` e `git branch --show-current` (pode agrupar os independentes em paralelo).
    - Aborte com mensagem clara, sem criar commit, se o HEAD estiver destacado (sem branch) ou se não houver remote configurado (o push não poderá ser feito).
+   - Se a branch atual for a padrão do remoto (`main`), pare antes do commit e pergunte: criar uma branch nova (sugira o nome, ex.: `feat/create-order`) ou enviar direto para a `main`. O projeto usa um PR por spec. Só continue na `main` com um sim explícito.
    - Inspecione as mudanças não rastreadas (leia os arquivos relevantes) para resumir corretamente e detectar segredos ou arquivos indevidos. Se houver arquivo sensível não ignorado, não faça stage: avise o usuário e pare.
 
 2. **Decida a mensagem**

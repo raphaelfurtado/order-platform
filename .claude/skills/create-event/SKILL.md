@@ -29,7 +29,7 @@ Use a spec como fonte. Se faltar algum item, pergunte:
 ## 3. Produtor
 
 - O domínio gera o evento e a porta de saída o recebe; `domain` não conhece Kafka.
-- Grave no Outbox na mesma transação da mudança de estado, incluindo o `traceparent`.
+- Grave no Outbox na mesma transação da mudança de estado, incluindo o `traceparent` a partir da etapa 4, quando houver tracing.
 - Nunca chame o Kafka diretamente do caso de uso.
 
 ## 4. Consumidor

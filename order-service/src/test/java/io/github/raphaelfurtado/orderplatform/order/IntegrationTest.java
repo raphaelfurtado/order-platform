@@ -8,11 +8,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 
-/** Starts the whole service with a real PostgreSQL. */
+/** Starts the whole service with a real PostgreSQL. Events stay in the outbox unless the test publishes them. */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
-@SpringBootTest(properties = "ORDER_DB_PASSWORD=unused-in-tests")
+@SpringBootTest(properties = {"ORDER_DB_PASSWORD=unused-in-tests", "outbox.scheduling-enabled=false"})
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
-@interface IntegrationTest {
+public @interface IntegrationTest {
 }

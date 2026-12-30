@@ -28,7 +28,7 @@ Não é preciso instalar Maven, PostgreSQL ou Kafka.
 | Ação | Comando |
 | --- | --- |
 | Subir tudo | `docker compose up -d --build --wait` |
-| Subir só o banco, para rodar o serviço pela IDE | `docker compose up -d postgres` |
+| Subir só o banco e o Kafka, para rodar o serviço pela IDE | `docker compose up -d postgres kafka` |
 | Subir com monitoramento (planejado) | `docker compose --profile observability up -d` |
 | Compilar e testar tudo | `./mvnw verify` |
 | Testar um serviço, sem Docker | `./mvnw -pl order-service test` |
@@ -39,6 +39,14 @@ Fora do Docker, o serviço aceita conexões somente da própria máquina (`serve
 No PowerShell, use `.\mvnw.cmd` no lugar de `./mvnw`.
 
 Com 16 GB de RAM, suba o monitoramento somente quando precisar e rode pela IDE apenas o serviço em que estiver trabalhando.
+
+## Kafka local
+
+Dentro do Compose, os serviços usam `kafka:19092`. Fora do Docker, usam `127.0.0.1:9092`, ou a porta definida em `KAFKA_PORT`. Sem o Kafka, o serviço inicia e aceita pedidos: os eventos esperam na tabela `outbox`, e cada tentativa com falha gera um log `WARN`.
+
+O comando para ver os eventos está no [README](../README.md#events). `docker compose down -v` apaga os dados do banco e do Kafka.
+
+Nos testes com `@IntegrationTest`, a publicação automática fica desligada (`outbox.scheduling-enabled=false`), para o teste decidir quando publicar.
 
 ## Produtos de exemplo
 

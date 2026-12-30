@@ -8,7 +8,7 @@ The project is under development.
 
 | Service | Responsibility | Status |
 | --- | --- | --- |
-| `order-service` | Orders API and order status | Available: create, get and list orders |
+| `order-service` | Orders API and order status | Available: create, get and list orders, and publish `OrderCreated` |
 | `inventory-service` | Stock reservation and release | Planned |
 | `payment-service` | Simulated payment processing | Planned |
 | `notification-service` | Customer notifications | Planned |
@@ -17,7 +17,7 @@ Kafka will be added together with `inventory-service`.
 
 ## Tech stack
 
-Java 25, Spring Boot 4.2, PostgreSQL 18, Flyway, OpenAPI, Docker Compose, JUnit, Testcontainers, ArchUnit and GitHub Actions.
+Java 25, Spring Boot 4.2, PostgreSQL 18, Apache Kafka 4, Flyway, OpenAPI, Docker Compose, JUnit, Testcontainers, ArchUnit and GitHub Actions.
 
 ## Getting started
 
@@ -36,7 +36,7 @@ Requirements: Git and Docker with Docker Compose.
    cp .env.example .env
    ```
 
-3. Start the database and the service:
+3. Start the database, Kafka and the service:
 
    ```bash
    docker compose up -d --build --wait
@@ -46,7 +46,7 @@ Requirements: Git and Docker with Docker Compose.
 
 5. Open <http://localhost:8080/swagger-ui.html> to try the API. The examples use sample products that are loaded only by Docker Compose.
 
-To stop everything, run `docker compose down`. Database data is kept.
+To stop everything, run `docker compose down`. Database and Kafka data are kept.
 
 ## API
 
@@ -70,6 +70,16 @@ curl -i http://localhost:8080/api/v1/orders \
 
 > **Warning:** the API has no authentication yet, so anyone who can reach it can read every order. Run it only on your machine.
 
+## Events
+
+Each new order generates an `OrderCreated` event in the `order.events` topic. If Kafka is unavailable, orders are still accepted and their events are sent when it returns. The [event contracts](.docs/events.md) are in Portuguese.
+
+To see the events, run this command and press `Ctrl+C` to stop:
+
+```bash
+docker compose exec kafka opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:19092 --topic order.events --from-beginning
+```
+
 ## Configuration
 
 Set these variables in `.env`:
@@ -78,6 +88,7 @@ Set these variables in `.env`:
 | --- | --- | --- |
 | `ORDER_SERVICE_PORT` | `8080` | Port of `order-service` on your machine |
 | `POSTGRES_PORT` | `5433` | Port of PostgreSQL on your machine |
+| `KAFKA_PORT` | `9092` | Port of Kafka on your machine |
 | `ORDER_DB_USER` | `orders` | Database user |
 | `ORDER_DB_PASSWORD` | None (required) | Database password. `.env.example` has a value for local use only. |
 

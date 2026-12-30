@@ -55,7 +55,7 @@ order-service/
 ├── domain/               Order, OrderItem, OrderStatus
 ├── application/
 │   ├── port/in/          CreateOrderUseCase, CancelOrderUseCase
-│   ├── port/out/         OrderRepository, OrderEventPublisher
+│   ├── port/out/         OrderRepository, OrderEvents
 │   └── service/          CreateOrderService
 └── adapter/
     ├── in/web/           OrderController, DTOs, tratamento de erros
@@ -87,4 +87,4 @@ Cada serviço expõe métricas para o Prometheus, envia traces por OpenTelemetry
 | Saga coreografada | Simples para quatro serviços | O fluxo completo não está em um só lugar |
 | Transactional Outbox | Nenhum evento se perde | Pequeno atraso e uma tabela a mais |
 
-Registre cada uma com `/create-adr` quando for implementada.
+Registre cada uma com `/create-adr` quando for implementada. O Outbox está na [ADR-001](../.adrs/001-outbox-com-publicacao-periodica-e-topico-unico.md).

@@ -34,9 +34,17 @@ Não é preciso instalar Maven, PostgreSQL ou Kafka.
 | Testar um serviço, sem Docker | `./mvnw -pl order-service test` |
 | Executar um serviço | `./mvnw -pl order-service spring-boot:run` |
 
+Fora do Docker, o serviço aceita conexões somente da própria máquina (`server.address`), porque a API ainda não tem autenticação. A imagem Docker escuta em todas as interfaces do container, e o Compose publica a porta só em `127.0.0.1`.
+
 No PowerShell, use `.\mvnw.cmd` no lugar de `./mvnw`.
 
 Com 16 GB de RAM, suba o monitoramento somente quando precisar e rode pela IDE apenas o serviço em que estiver trabalhando.
+
+## Produtos de exemplo
+
+Ficam em `db/sample-data` e são carregados somente no Docker Compose e nos testes, por `SPRING_FLYWAY_LOCATIONS`. Sem isso, a tabela de produtos de um banco novo começa vazia e todo pedido é recusado. Um banco que já os recebeu continua com eles, e o serviço inicia normalmente com ou sem essa configuração.
+
+Para usá-los ao rodar o serviço fora do Docker, defina no terminal ou na IDE `SPRING_FLYWAY_LOCATIONS=classpath:db/migration,classpath:db/sample-data`.
 
 ## Convenções
 
@@ -51,7 +59,7 @@ Com 16 GB de RAM, suba o monitoramento somente quando precisar e rode pela IDE a
 ## Git
 
 - Branch: `feat/create-order`, `fix/stock-release`, `docs/readme`.
-- Commit no padrão Conventional Commits, em inglês: `feat(order): create order endpoint`.
+- Commit no padrão Conventional Commits, em português e no imperativo: `feat(order): cria endpoint de pedidos`. Use `/commit-push`.
 - Commits pequenos, cada um compilando e com testes passando.
 - Um PR por spec, com link para ela.
 

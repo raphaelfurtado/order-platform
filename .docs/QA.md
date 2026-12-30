@@ -21,7 +21,7 @@ A maior parte dos testes fica em domínio e caso de uso, que rodam em milissegun
 | --- | --- | --- |
 | Pedido com dados inválidos | 400 e nada gravado | 1 |
 | Mesma `Idempotency-Key` duas vezes | Um único pedido | 1 |
-| Transição de status inválida | Rejeitada pelo domínio | 1 |
+| Transição de status inválida | Rejeitada pelo domínio | 2 |
 | Rollback ao criar o pedido | Nenhum evento publicado | 2 |
 | Kafka fora do ar ao criar o pedido | Pedido aceito e evento publicado quando o Kafka volta | 2 |
 | Mesmo evento entregue duas vezes | Efeito aplicado uma vez | 2 |

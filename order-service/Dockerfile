@@ -13,5 +13,7 @@ WORKDIR /app
 RUN useradd --system --uid 10001 --no-create-home app
 COPY --from=build /workspace/order-service/target/order-service.jar app.jar
 USER 10001
+# Inside a container, the published ports decide who can connect.
+ENV SERVER_ADDRESS=0.0.0.0
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]

@@ -25,6 +25,8 @@ services:
       ORDER_DB_URL: jdbc:postgresql://postgres:5432/orders
       ORDER_DB_USER: ${ORDER_DB_USER}
       ORDER_DB_PASSWORD: ${ORDER_DB_PASSWORD}
+      # Sample products, for local use only
+      SPRING_FLYWAY_LOCATIONS: classpath:db/migration,classpath:db/sample-data
     ports:
       - "127.0.0.1:${ORDER_SERVICE_PORT:-8080}:8080"
     depends_on:

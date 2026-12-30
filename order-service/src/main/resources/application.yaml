@@ -8,8 +8,28 @@ spring:
     url: ${ORDER_DB_URL:jdbc:postgresql://localhost:${POSTGRES_PORT:5433}/orders}
     username: ${ORDER_DB_USER:orders}
     password: ${ORDER_DB_PASSWORD}
+  flyway:
+    # Sample products are in classpath:db/sample-data and must be enabled explicitly.
+    locations: classpath:db/migration
+    # "repeatable:missing" lets the service start on a database that already received the sample products.
+    # "*:future" is Flyway's default, which this property would otherwise replace.
+    ignore-migration-patterns: "*:future,repeatable:missing"
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  jackson:
+    deserialization:
+      # Otherwise a quantity of 1.5 would silently become 1.
+      accept-float-as-int: false
+  web:
+    # Validation messages are always in English, whatever the server or client language is.
+    locale: en
+    locale-resolver: fixed
 
 server:
+  # Only this machine can connect, because the API has no authentication yet. The Docker image overrides it.
+  address: 127.0.0.1
   port: ${ORDER_SERVICE_PORT:8080}
 
 management:

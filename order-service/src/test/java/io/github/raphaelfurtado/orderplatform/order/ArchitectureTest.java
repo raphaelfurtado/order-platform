@@ -14,18 +14,15 @@ import org.junit.jupiter.api.Test;
 
 class ArchitectureTest {
 
-    // allowEmptyShould: the packages only exist once the first feature is added.
     private static final ArchRule DOMAIN_IS_INDEPENDENT = noClasses()
             .that().resideInAPackage("..domain..")
             .should().dependOnClassesThat().resideInAnyPackage(
                     "org.springframework..", "jakarta.persistence..", "org.hibernate..", "org.apache.kafka..",
-                    "..application..", "..adapter..")
-            .allowEmptyShould(true);
+                    "..application..", "..adapter..");
 
     private static final ArchRule APPLICATION_DOES_NOT_USE_ADAPTERS = noClasses()
             .that().resideInAPackage("..application..")
-            .should().dependOnClassesThat().resideInAPackage("..adapter..")
-            .allowEmptyShould(true);
+            .should().dependOnClassesThat().resideInAPackage("..adapter..");
 
     private static final JavaClasses PRODUCTION_CLASSES = new ClassFileImporter()
             .withImportOption(ImportOption.Predefined.DO_NOT_INCLUDE_TESTS)

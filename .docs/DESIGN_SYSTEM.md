@@ -8,7 +8,7 @@ O projeto não tem interface web. O que o usuário vê são a API, os logs e os 
 - JSON em `camelCase`; enums em `UPPER_SNAKE_CASE`.
 - IDs em UUID; datas em ISO 8601, UTC.
 - Valor monetário como objeto, com o número em texto para não perder precisão: `{"amount": "149.90", "currency": "BRL"}`.
-- Listas sempre paginadas, com `page` e `size`.
+- Listas sempre paginadas, com `page` (a partir de 0) e `size` na requisição, e `content`, `page`, `size`, `totalElements` e `totalPages` na resposta.
 
 | Situação | Status |
 | --- | --- |
@@ -29,17 +29,15 @@ Formato Problem Details (RFC 9457), suportado pelo Spring:
 
 ```json
 {
-  "type": "about:blank",
   "title": "Bad Request",
   "status": 400,
   "detail": "The request has invalid fields",
-  "instance": "/api/v1/orders",
   "errors": [{"field": "items", "message": "must not be empty"}],
   "traceId": "4bf92f3577b34da6a3ce929d0e0e4736"
 }
 ```
 
-`errors` e `traceId` são extensões do projeto. A mensagem diz o que corrigir e nunca expõe classe, SQL ou stack trace.
+`errors` e `traceId` são extensões do projeto; `traceId` entra com o tracing, na etapa 4. A mensagem diz o que corrigir e nunca expõe classe, SQL ou stack trace.
 
 ### Swagger
 

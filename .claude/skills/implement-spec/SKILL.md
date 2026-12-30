@@ -50,4 +50,4 @@ Para evento Kafka novo ou alterado, siga também a skill `create-event`.
 
 ## Entrega
 
-Informe o que foi feito, o resultado de cada critério, o que ficou pendente e as sugestões fora do escopo. Sugira `/review-pr`, depois `/security-review` quando a mudança tocar API, autenticação ou dados, e por fim `/ship`.
+Informe o que foi feito, o resultado de cada critério, o que ficou pendente e as sugestões fora do escopo. Sugira `/review-pr`, depois `/security-review` quando a mudança tocar API, autenticação ou dados, e por fim `/commit-push`.

@@ -6,7 +6,7 @@ Ponto de entrada para qualquer agente de IA que trabalhe neste repositório. As 
 
 Sistema de pedidos de loja virtual com quatro microsserviços Java que conversam por Kafka: `order-service`, `inventory-service`, `payment-service` e `notification-service`. Clareza e facilidade de manutenção valem mais que quantidade de recursos.
 
-**Estado atual:** a fundação do `order-service` existe (spec 001), ainda sem endpoints de pedidos. Veja o status de cada entrega em `.specs/`.
+**Estado atual:** o `order-service` cria, consulta e lista pedidos (specs 001 e 002). Ainda não há Kafka nem os outros serviços. Veja o status de cada entrega em `.specs/`.
 
 ## O que ler
 
@@ -32,9 +32,11 @@ Leia apenas o que a tarefa exige:
 
 ## Fluxo de trabalho
 
-`/create-spec` → `/review-spec` → aprovação do usuário → `/implement-spec` → `/review-pr` → `/security-review` → `/ship`
+`/create-spec` → `/review-spec` → aprovação do usuário → `/implement-spec` → `/review-pr` → `/security-review` → `/commit-push`
 
 Status da spec: `rascunho` → `pronta para implementação` → `em implementação` → `concluída`. Só o usuário aprova a passagem para `pronta para implementação`.
+
+Para revisar um PR já aberto no GitHub e publicar o resultado nele: `/code-reviewr <link-do-PR>`.
 
 Skills de apoio: `/create-event` para eventos Kafka, `/create-adr` para decisões técnicas e `/explain-stage` para entender uma parte do sistema.
 

@@ -32,15 +32,19 @@ stateDiagram-v2
 
 Após uma recusa, o `inventory-service` recebe `PaymentDeclined` e `OrderCancelled`. A liberação é por pedido e acontece uma única vez, mesmo com os dois eventos.
 
-Todo evento tem `eventId`, `eventVersion`, `occurredAt` e `orderId`. O contrato completo de cada um vai para `.docs/events.md`, criado com o primeiro evento por `/create-event`.
+Todo evento tem `eventId`, `eventType`, `eventVersion`, `occurredAt` e `orderId`. Cada serviço publica em um único tópico, `<serviço>.events`, para manter a ordem dos eventos de um pedido. Os contratos ficam em [events.md](events.md).
 
 ## Outbox
 
 1. O caso de uso grava a mudança de estado e o evento na tabela `outbox`, na mesma transação.
-2. Um publicador lê os eventos pendentes, em ordem, e envia ao Kafka.
+2. Um publicador, um por vez entre todas as instâncias, lê os eventos pendentes, em ordem, e envia ao Kafka.
 3. Depois da confirmação do Kafka, marca o evento como publicado.
+4. Se o envio falhar, para naquele evento e tenta de novo, com espera crescente de até 30 segundos.
+5. Uma limpeza diária apaga os eventos publicados há mais de 7 dias.
 
-Se o serviço cair entre os passos 2 e 3, o evento é enviado de novo. Por isso todo consumidor é idempotente. A linha também guarda o `traceparent`, restaurado na publicação para não quebrar o trace.
+A escolha está registrada na [ADR-001](../.adrs/001-outbox-com-publicacao-periodica-e-topico-unico.md).
+
+Se o serviço cair entre os passos 2 e 3, o evento é enviado de novo. Por isso todo consumidor é idempotente. A partir da etapa 4, com o tracing, a linha também guarda o `traceparent`, restaurado na publicação para não quebrar o trace.
 
 ## Consumidor
 
@@ -71,4 +75,3 @@ Use um padrão somente quando ele resolver um problema presente no código.
 - [ ] Um `PaymentApproved` pode chegar depois do cancelamento por tempo esgotado. É preciso definir o estorno, ou o cliente paga por um pedido cancelado.
 - [ ] Um `StockReserved` pode chegar depois do cancelamento. A reserva precisa ser liberada e a cobrança, evitada.
 - [ ] De onde o `payment-service` obtém o valor: do próprio `StockReserved` ou guardando dados de `OrderCreated`?
-- [ ] Os nomes dos tópicos e a quantidade de partições.

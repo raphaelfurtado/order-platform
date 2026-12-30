@@ -14,10 +14,12 @@ import io.github.raphaelfurtado.orderplatform.order.application.port.in.CreateOr
 import io.github.raphaelfurtado.orderplatform.order.application.port.in.IdempotencyConflictException;
 import io.github.raphaelfurtado.orderplatform.order.application.port.in.UnknownProductException;
 import io.github.raphaelfurtado.orderplatform.order.application.port.out.IdempotencyKeys;
+import io.github.raphaelfurtado.orderplatform.order.application.port.out.OrderEvents;
 import io.github.raphaelfurtado.orderplatform.order.application.port.out.OrderRepository;
 import io.github.raphaelfurtado.orderplatform.order.application.port.out.ProductRepository;
 import io.github.raphaelfurtado.orderplatform.order.domain.Money;
 import io.github.raphaelfurtado.orderplatform.order.domain.Order;
+import io.github.raphaelfurtado.orderplatform.order.domain.OrderCreated;
 import io.github.raphaelfurtado.orderplatform.order.domain.OrderItem;
 import io.github.raphaelfurtado.orderplatform.order.domain.Product;
 import java.math.BigDecimal;
@@ -29,6 +31,7 @@ import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.transaction.TransactionException;
@@ -48,6 +51,7 @@ class CreateOrderServiceTest {
     private final OrderRepository orders = mock();
     private final ProductRepository products = mock();
     private final IdempotencyKeys keys = mock();
+    private final OrderEvents events = mock();
     private final CreateOrderService service =
             serviceWith(TransactionOperations.withoutTransaction());
 
@@ -64,6 +68,11 @@ class CreateOrderServiceTest {
                 new OrderItem(MOUSE.id(), "Mouse", MOUSE.price(), 2),
                 new OrderItem(CABLE.id(), "Cable", CABLE.price(), 1));
         verify(orders).add(order);
+
+        var event = ArgumentCaptor.forClass(OrderCreated.class);
+        verify(events).add(event.capture());
+        assertThat(event.getValue()).isEqualTo(new OrderCreated(event.getValue().eventId(), NOW, order.id(),
+                List.of(new OrderCreated.Item(MOUSE.id(), 2), new OrderCreated.Item(CABLE.id(), 1))));
     }
 
     @Test
@@ -75,6 +84,7 @@ class CreateOrderServiceTest {
                         new Line(UUID.randomUUID(), 1), new Line(MOUSE.id(), 1), new Line(UUID.randomUUID(), 1))))
                 .satisfies(e -> assertThat(e.linePositions()).containsExactly(0, 2));
         verify(orders, never()).add(any());
+        verify(events, never()).add(any());
     }
 
     @Test
@@ -85,6 +95,7 @@ class CreateOrderServiceTest {
 
         assertThat(repeated).isSameAs(original);
         verify(orders, never()).add(any());
+        verify(events, never()).add(any());
     }
 
     @Test
@@ -126,7 +137,7 @@ class CreateOrderServiceTest {
     }
 
     private CreateOrderService serviceWith(TransactionOperations transactions) {
-        return new CreateOrderService(orders, products, keys, transactions, Clock.fixed(NOW, ZoneOffset.UTC));
+        return new CreateOrderService(orders, products, keys, events, transactions, Clock.fixed(NOW, ZoneOffset.UTC));
     }
 
     /** Runs the work and then fails, as when the database is lost during the commit. */

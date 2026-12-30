@@ -14,6 +14,20 @@ spring:
     # "repeatable:missing" lets the service start on a database that already received the sample products.
     # "*:future" is Flyway's default, which this property would otherwise replace.
     ignore-migration-patterns: "*:future,repeatable:missing"
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:127.0.0.1:${KAFKA_PORT:9092}}
+    # Short timeouts: a failed attempt ends quickly and the outbox tries again later.
+    producer:
+      acks: all
+      properties:
+        linger.ms: 0
+        max.block.ms: 5000
+        request.timeout.ms: 5000
+        delivery.timeout.ms: 10000
+    admin:
+      properties:
+        request.timeout.ms: 5000
+        default.api.timeout.ms: 5000
   jpa:
     open-in-view: false
     hibernate:
@@ -26,6 +40,11 @@ spring:
     # Validation messages are always in English, whatever the server or client language is.
     locale: en
     locale-resolver: fixed
+
+logging:
+  level:
+    # The Kafka client warns on every reconnection. The outbox already logs one warning per failed attempt.
+    org.apache.kafka: error
 
 server:
   # Only this machine can connect, because the API has no authentication yet. The Docker image overrides it.

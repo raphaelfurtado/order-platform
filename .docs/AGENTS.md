@@ -6,7 +6,7 @@ Ponto de entrada para qualquer agente de IA que trabalhe neste repositório. As 
 
 Sistema de pedidos de loja virtual com quatro microsserviços Java que conversam por Kafka: `order-service`, `inventory-service`, `payment-service` e `notification-service`. Clareza e facilidade de manutenção valem mais que quantidade de recursos.
 
-**Estado atual:** o `order-service` cria, consulta e lista pedidos (specs 001 e 002). Ainda não há Kafka nem os outros serviços. Veja o status de cada entrega em `.specs/`.
+**Estado atual:** o `order-service` cria, consulta e lista pedidos e publica `OrderCreated` no Kafka (specs 001 a 003). Ainda não há consumidores nem os outros serviços. Veja o status de cada entrega em `.specs/`.
 
 ## O que ler
 
@@ -16,7 +16,7 @@ Leia apenas o que a tarefa exige:
 | --- | --- |
 | Entender o problema, o fluxo do pedido e os termos | [BUSINESS.md](BUSINESS.md) |
 | Criar ou mover classes, pacotes ou serviços | [ARCHITECTURE.md](ARCHITECTURE.md) |
-| Mexer em status, eventos, Outbox ou saga | [DESIGN.md](DESIGN.md) |
+| Mexer em status, eventos, Outbox ou saga | [DESIGN.md](DESIGN.md) e [events.md](events.md) |
 | Criar endpoint, resposta de erro, log, métrica ou painel | [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) |
 | Preparar o ambiente, compilar ou fazer commit | [DEVELOPMENT.md](DEVELOPMENT.md) |
 | Escrever ou revisar testes | [QA.md](QA.md) |

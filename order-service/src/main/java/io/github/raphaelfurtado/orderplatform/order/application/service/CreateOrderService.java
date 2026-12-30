@@ -6,9 +6,11 @@ import io.github.raphaelfurtado.orderplatform.order.application.port.in.CreateOr
 import io.github.raphaelfurtado.orderplatform.order.application.port.in.IdempotencyConflictException;
 import io.github.raphaelfurtado.orderplatform.order.application.port.in.UnknownProductException;
 import io.github.raphaelfurtado.orderplatform.order.application.port.out.IdempotencyKeys;
+import io.github.raphaelfurtado.orderplatform.order.application.port.out.OrderEvents;
 import io.github.raphaelfurtado.orderplatform.order.application.port.out.OrderRepository;
 import io.github.raphaelfurtado.orderplatform.order.application.port.out.ProductRepository;
 import io.github.raphaelfurtado.orderplatform.order.domain.Order;
+import io.github.raphaelfurtado.orderplatform.order.domain.OrderCreated;
 import io.github.raphaelfurtado.orderplatform.order.domain.OrderItem;
 import io.github.raphaelfurtado.orderplatform.order.domain.Product;
 import java.time.Clock;
@@ -32,15 +34,17 @@ class CreateOrderService implements CreateOrderUseCase {
     private final OrderRepository orders;
     private final ProductRepository products;
     private final IdempotencyKeys idempotencyKeys;
+    private final OrderEvents events;
     private final TransactionOperations transactions;
     private final Clock clock;
 
     CreateOrderService(
             OrderRepository orders, ProductRepository products, IdempotencyKeys idempotencyKeys,
-            TransactionOperations transactions, Clock clock) {
+            OrderEvents events, TransactionOperations transactions, Clock clock) {
         this.orders = orders;
         this.products = products;
         this.idempotencyKeys = idempotencyKeys;
+        this.events = events;
         this.transactions = transactions;
         this.clock = clock;
     }
@@ -67,6 +71,7 @@ class CreateOrderService implements CreateOrderUseCase {
 
         Order order = Order.create(orderId, command.customerId(), itemsOf(command.lines()), clock.instant());
         orders.add(order);
+        events.add(OrderCreated.of(order, UUID.randomUUID()));
         return order;
     }
 

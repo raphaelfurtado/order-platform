@@ -4,6 +4,7 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import archfixture.application.ApplicationUsingAdapter;
+import archfixture.application.ApplicationUsingKafka;
 import archfixture.domain.DomainUsingSpring;
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
@@ -24,6 +25,10 @@ class ArchitectureTest {
             .that().resideInAPackage("..application..")
             .should().dependOnClassesThat().resideInAPackage("..adapter..");
 
+    private static final ArchRule APPLICATION_DOES_NOT_USE_KAFKA = noClasses()
+            .that().resideInAPackage("..application..")
+            .should().dependOnClassesThat().resideInAnyPackage("org.apache.kafka..", "org.springframework.kafka..");
+
     private static final JavaClasses PRODUCTION_CLASSES = new ClassFileImporter()
             .withImportOption(ImportOption.Predefined.DO_NOT_INCLUDE_TESTS)
             .importPackagesOf(OrderServiceApplication.class);
@@ -36,6 +41,19 @@ class ArchitectureTest {
     @Test
     void shouldKeepApplicationAwayFromAdapters() {
         APPLICATION_DOES_NOT_USE_ADAPTERS.check(PRODUCTION_CLASSES);
+    }
+
+    @Test
+    void shouldKeepApplicationAwayFromKafka() {
+        APPLICATION_DOES_NOT_USE_KAFKA.check(PRODUCTION_CLASSES);
+    }
+
+    @Test
+    @DisplayName("003 CA-19: an application class that uses Kafka is a violation")
+    void shouldDetectKafkaInApplication() {
+        JavaClasses classes = new ClassFileImporter().importClasses(ApplicationUsingKafka.class);
+
+        assertThat(APPLICATION_DOES_NOT_USE_KAFKA.evaluate(classes).hasViolation()).isTrue();
     }
 
     @Test

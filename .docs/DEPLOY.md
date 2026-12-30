@@ -9,7 +9,7 @@
 | Local | Docker Compose | 1 a 5 |
 | CI | GitHub Actions com Testcontainers | 1 |
 | AWS local | Terraform sobre um emulador | 5 |
-| AWS real | Opcional, por um dia, para demonstração | 5 |
+| AWS real | Opcional, por um período curto, para validação | 5 |
 
 ## Imagens Docker
 
@@ -48,7 +48,7 @@ Antes:
 
 Depois:
 
-- [ ] capturas de tela para o README;
+- [ ] resultados da validação registrados;
 - [ ] `terraform destroy`;
 - [ ] conferir no console que nada ficou ativo.
 

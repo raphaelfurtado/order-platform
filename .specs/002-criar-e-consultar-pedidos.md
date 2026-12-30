@@ -112,7 +112,7 @@ Reserva de estoque, pagamento e notificação dependem de um pedido registrado. 
   - **Motivo:** quem repete por falha de rede recebe a resposta que perdeu, e o volume é pequeno.
   - **Impacto se mudar:** ajuste de CA-13 e CA-15, ou uma rotina de limpeza.
 - **Decisão/premissa:** limites de 50 itens por pedido, 100 unidades por item, página padrão de 20 e máxima de 100.
-  - **Motivo:** evitam requisições abusivas e são suficientes para a demonstração.
+  - **Motivo:** evitam requisições abusivas e são suficientes para o uso previsto.
   - **Impacto se mudar:** ajuste das validações e de CA-06, CA-07 e CA-23.
 - **Decisão/premissa:** todos os valores são em `BRL`, com duas casas decimais.
   - **Motivo:** a loja opera em uma única moeda.

@@ -43,4 +43,4 @@ O que foi decidido, em voz ativa.
 
 4. Use `aceita` somente se o usuário já decidiu; caso contrário, `proposta`.
 
-Mantenha em até uma página: o texto deve servir para o README e para explicar a decisão em uma entrevista.
+Mantenha em até uma página: quem entrar no projeto depois deve entender a decisão sem outra fonte.

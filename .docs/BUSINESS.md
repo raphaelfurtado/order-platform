@@ -4,8 +4,6 @@
 
 O sistema recebe pedidos de uma loja virtual e garante que cada um termine **confirmado** ou **cancelado**, sem vender produto que não existe e sem deixar estoque preso.
 
-Como portfólio, o projeto comprova microsserviços, mensageria, Docker, observabilidade e infraestrutura como código.
-
 ## Quem participa
 
 | Participante | O que espera |
@@ -13,7 +11,7 @@ Como portfólio, o projeto comprova microsserviços, mensageria, Docker, observa
 | Cliente da loja | Fazer um pedido e saber como ele terminou |
 | Operação da loja | Estoque correto e pedidos sem travar |
 | Suporte técnico | Descobrir rapidamente onde um pedido parou |
-| Recrutador ou entrevistador | Entender o projeto e as decisões em poucos minutos |
+| Desenvolvedor | Entender, executar e alterar o sistema com segurança |
 
 ## Fluxo do pedido
 

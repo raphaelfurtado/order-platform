@@ -4,7 +4,7 @@ Ponto de entrada para qualquer agente de IA que trabalhe neste repositório. As 
 
 ## O projeto
 
-Sistema de pedidos de loja virtual com quatro microsserviços Java que conversam por Kafka: `order-service`, `inventory-service`, `payment-service` e `notification-service`. É um projeto público de portfólio: clareza e decisões fáceis de explicar valem mais que quantidade de recursos.
+Sistema de pedidos de loja virtual com quatro microsserviços Java que conversam por Kafka: `order-service`, `inventory-service`, `payment-service` e `notification-service`. Clareza e facilidade de manutenção valem mais que quantidade de recursos.
 
 **Estado atual:** a fundação do `order-service` existe (spec 001), ainda sem endpoints de pedidos. Veja o status de cada entrega em `.specs/`.
 
@@ -36,7 +36,7 @@ Leia apenas o que a tarefa exige:
 
 Status da spec: `rascunho` → `pronta para implementação` → `em implementação` → `concluída`. Só o usuário aprova a passagem para `pronta para implementação`.
 
-Skills de apoio: `/create-event` para eventos Kafka, `/create-adr` para decisões técnicas e `/explain-stage` para treinar entrevistas.
+Skills de apoio: `/create-event` para eventos Kafka, `/create-adr` para decisões técnicas e `/explain-stage` para entender uma parte do sistema.
 
 ## Em caso de conflito
 

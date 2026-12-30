@@ -26,7 +26,7 @@ Regras obrigatórias do projeto. Uma exceção exige aprovação do usuário e u
 
 ## Código
 
-- Código, eventos e endpoints em inglês; documentação, specs, planos e ADRs em português.
+- Código, eventos, endpoints e `README.md` em inglês; os demais documentos, specs, planos e ADRs em português.
 - `record` para DTOs, comandos, eventos e objetos de valor. Classe comum para `Order`, entidades JPA e serviços.
 - Sem Lombok.
 - Dinheiro em `BigDecimal`, nunca `double`. Instantes em `Instant` (UTC).

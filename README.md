@@ -1,50 +1,78 @@
 # Order Platform
 
-Sistema de pedidos de loja virtual em microsserviços Java que conversam por Kafka. Projeto de portfólio, construído em etapas.
+Order processing for an online store, built as Java microservices that communicate through Apache Kafka. The goal is that every order ends either confirmed or cancelled, without overselling and without leaving stock reserved.
 
-**Estado atual:** fundação do `order-service`, com conexão ao PostgreSQL e verificação de saúde. A API de pedidos é a próxima entrega.
+## Status
 
-## Stack atual
+The project is under development.
 
-Java 25, Spring Boot 4.2, PostgreSQL 18, Docker Compose, JUnit, Testcontainers, ArchUnit e GitHub Actions.
+| Service | Responsibility | Status |
+| --- | --- | --- |
+| `order-service` | Orders API and order status | Foundation ready: PostgreSQL connection and health check. The orders API is next. |
+| `inventory-service` | Stock reservation and release | Planned |
+| `payment-service` | Simulated payment processing | Planned |
+| `notification-service` | Customer notifications | Planned |
 
-## Como executar
+Kafka will be added together with `inventory-service`.
 
-Pré-requisitos: Git e Docker com Docker Compose.
+## Tech stack
 
-1. Clone o repositório e entre na pasta.
-2. Crie o arquivo de configuração local:
+Java 25, Spring Boot 4.2, PostgreSQL 18, Docker Compose, JUnit, Testcontainers, ArchUnit and GitHub Actions.
+
+## Getting started
+
+Requirements: Git and Docker with Docker Compose.
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/raphaelfurtado/order-platform.git
+   cd order-platform
+   ```
+
+2. Create the local configuration file:
 
    ```bash
    cp .env.example .env
    ```
 
-3. Suba o banco e o serviço:
+3. Start the database and the service:
 
    ```bash
    docker compose up -d --build --wait
    ```
 
-4. Abra <http://localhost:8080/actuator/health>. A resposta esperada é `"status":"UP"`.
+4. Open <http://localhost:8080/actuator/health>. The response should contain `"status":"UP"`.
 
-Se a porta 8080 ou 5433 já estiver em uso, altere `ORDER_SERVICE_PORT` ou `POSTGRES_PORT` no `.env`.
+To stop everything, run `docker compose down`. Database data is kept.
 
-Para parar, use `docker compose down`. Os dados do banco são mantidos.
+## Configuration
 
-## Como testar
+Set these variables in `.env`:
 
-Pré-requisitos: JDK 25 ou 26 e Docker em execução. Não é preciso instalar o Maven.
+| Variable | Default | Description |
+| --- | --- | --- |
+| `ORDER_SERVICE_PORT` | `8080` | Port of `order-service` on your machine |
+| `POSTGRES_PORT` | `5433` | Port of PostgreSQL on your machine |
+| `ORDER_DB_USER` | `orders` | Database user |
+| `ORDER_DB_PASSWORD` | None (required) | Database password. `.env.example` has a value for local use only. |
+
+## Running the tests
+
+Requirements: JDK 25 or 26, and Docker running. Maven does not need to be installed.
 
 ```bash
 ./mvnw verify
 ```
 
-No PowerShell, use `.\mvnw.cmd verify`. Para rodar somente os testes que não usam Docker, use `./mvnw test`.
+In PowerShell, use `.\mvnw.cmd verify`. To run only the tests that don't need Docker, use `./mvnw test`.
 
-## Documentação
+## Documentation
 
-- [Arquitetura](.docs/ARCHITECTURE.md)
-- [Negócio](.docs/BUSINESS.md)
-- [Desenvolvimento](.docs/DEVELOPMENT.md)
-- [Testes](.docs/QA.md)
+The detailed documentation is in Portuguese:
+
+- [Architecture](.docs/ARCHITECTURE.md)
+- [Business rules](.docs/BUSINESS.md)
+- [Development guide](.docs/DEVELOPMENT.md)
+- [Testing](.docs/QA.md)
 - [Specs](.specs/)

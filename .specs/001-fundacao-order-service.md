@@ -1,14 +1,14 @@
 # 001 - Fundação do order-service
 
 - **Spec:** `001-fundacao-order-service`
-- **Status:** em implementação
+- **Status:** concluída
 - **Data:** 2026-12-29
 
 ## Contexto
 
 O repositório tem apenas documentação (`.docs/`) e skills (`.claude/skills/`). Não há código, build, containers nem CI. A stack está definida em `.docs/DEVELOPMENT.md` e a estrutura de pastas em `.docs/ARCHITECTURE.md`.
 
-A pasta ainda não é um repositório Git. O computador de desenvolvimento tem Docker instalado e Java 26, mas não o JDK 25 previsto na stack.
+No início desta entrega, a pasta não era um repositório Git. O computador de desenvolvimento tem Docker instalado e Java 26, mas não o JDK 25 previsto na stack.
 
 Nesse computador, a porta 5432 já é usada pelo PostgreSQL de outro projeto, e o Git converte finais de linha para CRLF (`core.autocrlf=true`).
 

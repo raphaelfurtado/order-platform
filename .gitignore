@@ -16,3 +16,6 @@ target/
 .settings/
 .DS_Store
 Thumbs.db
+
+# Revisões de PR (skill code-reviewr)
+.orchestration/
